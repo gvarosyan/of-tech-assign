@@ -1,0 +1,6 @@
+apiVersion: v2
+name: karpenter-resources
+description: Karpenter EC2NodeClass and NodePools for amd64/arm64 spot capacity
+type: application
+version: 0.1.1
+appVersion: "1.0.0"

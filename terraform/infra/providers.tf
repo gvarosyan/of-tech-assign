@@ -1,0 +1,8 @@
+provider "aws" {
+  region  = var.region
+  profile = var.aws_profile != "" ? var.aws_profile : null
+}
+
+data "aws_availability_zones" "available" {
+  state = "available"
+}

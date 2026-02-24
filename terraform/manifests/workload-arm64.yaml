@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-arm64
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-arm64
+  template:
+    metadata:
+      labels:
+        app: hello-arm64
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+        workload-arch: arm64
+      tolerations:
+        - key: workload-arch
+          operator: Equal
+          value: arm64
+          effect: NoSchedule
+      containers:
+        - name: app
+          image: public.ecr.aws/docker/library/nginx:1.27.4
+          ports:
+            - containerPort: 80
